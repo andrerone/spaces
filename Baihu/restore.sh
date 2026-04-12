@@ -48,9 +48,9 @@ RESET_RESPONSE=$(
 
 echo "======================写入rclone配置========================"
 
-# 检查 RCLONE_CONF 是否存在，如果不存在则跳过相关操作
+# -------------------- 修改部分: 检查 RCLONE_CONF 是否存在 --------------------
 if [ -z "$RCLONE_CONF" ]; then
-  echo "没有检测到Rclone配置，跳过相关操作"
+  echo "没有检测到Rclone配置，跳过相关操作"   # 如果没有RCLONE_CONF，跳过rclone相关操作
 else
   echo "$RCLONE_CONF" > ~/.config/rclone/rclone.conf
 
@@ -83,6 +83,8 @@ else
     echo "错误：$OUTPUT"
   fi
 fi
+# -------------------- 修改部分结束 --------------------
 
 # 确保容器不会在完成后停止运行
-tail -f /dev/null
+echo "容器将继续运行..."
+tail -f /dev/null  # 保持容器运行，不退出
